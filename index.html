@@ -1,289 +1,178 @@
-
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LPG GAS INDIA</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f1f5f3;color:#18352b
-}
-header{
- background:#103c2c;color:white;padding:18px;
- display:flex;justify-content:space-between;
- align-items:center;font-weight:bold
-}
-button{
- border:0;padding:12px 17px;border-radius:9px;
- cursor:pointer;font-weight:bold;background:#13834e;
- color:white
-}
-input{
- width:100%;padding:13px;margin:7px 0;
- border:1px solid #ccd8d0;border-radius:8px;
- font-size:15px
-}
-.container{max-width:950px;margin:20px auto;padding:12px}
-.card{
- background:white;padding:19px;margin:13px 0;
- border-radius:14px;box-shadow:0 3px 12px #0000000c
-}
-.hidden{display:none}
-.wallet{
- background:linear-gradient(130deg,#105438,#18865a);
- color:white;border-radius:16px;padding:23px
-}
-.balance{font-size:32px;font-weight:bold;margin:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabs button{flex:1}
-.plan{
- display:flex;align-items:center;gap:15px
-}
-.gas{font-size:42px}
-.price{font-size:22px;font-weight:bold;color:#13834e}
-.small{color:#718078;font-size:13px}
-.danger{background:#bd4242}
-.dark{background:#244238}
-h2{margin-top:5px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Quiz & Camera Practice App</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    h2 { margin-top: 0; color: #1a202c; text-align: center; }
+    .hidden { display: none; }
+    label { display: block; margin: 12px 0 6px; font-weight: bold; font-size: 14px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    video, canvas {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      margin-top: 10px;
+    }
+    .question-box {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .option { display: block; margin: 8px 0; cursor: pointer; }
+    .result-box {
+      text-align: center;
+      padding: 16px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 8px;
+      color: #065f46;
+    }
+  </style>
 </head>
 <body>
 
-<header>
- <span>🔥 LPG GAS INDIA</span>
- <button id="logout" class="danger hidden" onclick="logout()">Logout</button>
-</header>
-
 <div class="container">
+  <!-- STEP 1: Basic Info -->
+  <div id="step1">
+    <h2>Practice Quiz Portal</h2>
+    <label for="userName">Your Name</label>
+    <input type="text" id="userName" placeholder="Enter your name" required />
+    <button onclick="goToCamera()">Next: Start Camera</button>
+  </div>
 
-<!-- AUTH -->
-<div id="auth" class="card">
- <h2>🔥 Welcome To LPG GAS INDIA</h2>
- <div class="tabs">
-  <button onclick="showAuth('register')">Register</button>
-  <button class="dark" onclick="showAuth('login')">Login</button>
- </div>
- <div id="register">
-  <h3>Create Account</h3>
-  <input id="regName" placeholder="Full Name">
-  <input id="regMobile" placeholder="Mobile Number" maxlength="10">
-  <input id="regPass" type="password" placeholder="Password">
-  <button onclick="register()">Create Account</button>
- </div>
- <div id="login" class="hidden">
-  <h3>User Login</h3>
-  <input id="loginMobile" placeholder="Mobile Number">
-  <input id="loginPass" type="password" placeholder="Password">
-  <button onclick="login()">Login Now</button>
- </div>
- <p class="small"> website: केवल परीक्षण के लिए।</p>
-</div>
+  <!-- STEP 2: Webcam Capture -->
+  <div id="step2" class="hidden">
+    <h2>Webcam Verification (Demo)</h2>
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" class="hidden"></canvas>
+    <button id="captureBtn" onclick="capturePhoto()">Capture Photo</button>
+    <button id="startQuizBtn" class="hidden" onclick="startQuiz()">Proceed to Quiz</button>
+  </div>
 
-<!-- USER DASHBOARD -->
-<div id="dashboard" class="hidden">
- <h2 id="welcome">Welcome</h2>
- <div class="wallet">
-  Available Wallet
-  <div class="balance" id="balance">₹0</div>
-  <button onclick="add()">+ Add Balance</button>
-  <button class="dark" onclick="withdraw()">Withdraw </button>
- </div>
+  <!-- STEP 3: Simple Quiz -->
+  <div id="step3" class="hidden">
+    <h2>General Knowledge Quiz</h2>
+    <div class="question-box">
+      <p><strong>1. HTML ka full form kya hai?</strong></p>
+      <label class="option"><input type="radio" name="q1" value="1" /> Hyper Text Markup Language</label>
+      <label class="option"><input type="radio" name="q1" value="0" /> High Tech Modern Language</label>
+    </div>
+    <div class="question-box">
+      <p><strong>2. Web page ko style karne ke liye kya use hota hai?</strong></p>
+      <label class="option"><input type="radio" name="q2" value="1" /> CSS</label>
+      <label class="option"><input type="radio" name="q2" value="0" /> SQL</label>
+    </div>
+    <button onclick="submitQuiz()">Submit Quiz</button>
+  </div>
 
- <div class="tabs">
-  <button onclick="showPlans('daily')">🛢️ Daily Plans</button>
-  <button onclick="showPlans('hourly')">⚡ Hourly Plans</button>
- </div>
-
- <div id="plans"></div>
-
- <div class="card">
-  <h3>📋 My Transactions</h3>
-  <div id="history"></div>
- </div>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="hidden">
- <h2>🛠️ Admin Dashboard</h2>
- <div class="card">
-  <h3> Statistics</h3>
-  <h2 id="totalUsers">Users: 0</h2>
-  <h2 id="totalMoney"> Wallet: ₹0</h2>
- </div>
- <div class="card">
-  <h3>Registered Users</h3>
-  <div id="usersList"></div>
- </div>
- <div class="card">
-  <h3> Transaction Requests</h3>
-  <div id="requests"></div>
- </div>
- <button class="danger" onclick="logout()">Logout Admin</button>
-</div>
+  <!-- STEP 4: Result -->
+  <div id="step4" class="hidden">
+    <div class="result-box">
+      <h3>Quiz Completed!</h3>
+      <p id="resultText"></p>
+    </div>
+    <button onclick="location.reload()">Restart</button>
+  </div>
 </div>
 
 <script>
-// LOCAL self ONLY - A SECURE PRODUCTION DATABASE
-const KEY="lpg_users";
-const REQ="lpg_requests";
-let current=null;
+  let stream = null;
 
-function getUsers(){
- return JSON.parse(localStorage.getItem(KEY)||"[]");
-}
-function saveUsers(u){
- localStorage.setItem(KEY,JSON.stringify(u));
-}
-function showAuth(type){
- document.getElementById("register").classList.toggle("hidden",type!=="register");
- document.getElementById("login").classList.toggle("hidden",type!=="login");
-}
-function register(){
- let name=regName.value.trim();
- let mobile=regMobile.value.trim();
- let pass=regPass.value;
- if(!name||!/^\d{10}$/.test(mobile)||pass.length<6){
-  alert("सही नाम, 10 अंकों का मोबाइल और कम से कम 6 अक्षर का पासवर्ड डालें");
-  return;
- }
- let u=getUsers();
- if(u.some(x=>x.mobile===mobile)){
-  alert("यह मोबाइल पहले से रजिस्टर्ड है");return;
- }
- u.push({name,mobile,pass,balance:0,plans:[],history:[]});
- saveUsers(u);
- alert("Account बन गया! अब Login करें");
- showAuth("login");
-}
-function login(){
- let mobile=loginMobile.value.trim();
- let pass=loginPass.value;
- if(mobile==="9999999999"&&pass==="admin123"){
-  current="admin";openAdmin();return;
- }
- let u=getUsers().find(x=>x.mobile===mobile&&x.pass===pass);
- if(!u){alert("गलत Login Details");return}
- current=mobile;openDashboard();
-}
-function logout(){
- current=null;
- dashboard.classList.add("hidden");
- admin.classList.add("hidden");
- auth.classList.remove("hidden");
- logoutBtn();
-}
-function logoutBtn(){
- document.getElementById("logout").classList.add("hidden");
-}
-function openDashboard(){
- auth.classList.add("hidden");
- admin.classList.add("hidden");
- dashboard.classList.remove("hidden");
- document.getElementById("logout").classList.remove("hidden");
- render();
- showPlans("daily");
-}
-function getCurrent(){
- return getUsers().find(x=>x.mobile===current);
-}
-function updateUser(u){
- let all=getUsers();
- let i=all.findIndex(x=>x.mobile===current);
- all[i]=u;saveUsers(all);
-}
-function render(){
- let u=getCurrent();if(!u)return;
- welcome.innerText="Welcome, "+u.name;
- balance.innerText="₹"+u.balance;
- history.innerHTML=u.history.slice().reverse().map(x=>
- `<p>${x}</p>`).join("")||"No Transactions";
-}
-const daily=[
- ["LPG Daily Plan 1",2250,150,30],
- ["LPG Daily Plan 2",3000,200,30],
- ["LPG Daily Plan 3",3750,250,30],
- ["LPG Daily Plan 4",4500,300,30],
- ["LPG Daily Plan 5",5250,350,30],
- ["LPG Daily Plan 6",6000,400,30]
-];
-const hourly=[
- ["Gas Hourly 1",800,0,1],
- ["Gas Hourly 2",1200,0,1],
- ["Gas Hourly 3",1800,0,1]
-];
-function showPlans(type){
- let u=getCurrent();if(!u)return;
- let list=type==="daily"?daily:hourly;
- plans.innerHTML="";
- list.forEach((p,i)=>{
- let bought=u.plans.includes(type+"-"+i);
- let locked=type==="hourly"&&u.plans.filter(x=>x.startsWith("daily-")).length===0;
- plans.innerHTML+=`
- <div class="card plan">
- <div class="gas">${type==="daily"?"🛢️":"🔥"}</div>
- <div style="flex:1">
- <b>${p[0]}</b>
- <div class="price">₹${p[1]}</div>
- <div class="small">${type==="daily"?"daily rate ₹"+p[2]+" | "+p[3]+" days":"hourly plan"}</div>
- <button style="margin-top:10px" onclick="buy('${type}',${i})"
- ${bought||locked?"disabled":""}>
- ${bought?"Already Selected":locked?"Buy Daily Plan First":"Select Plan"}
- </button>
- </div></div>`;
- });
-}
-function buy(type,i){
- let u=getCurrent(),list=type==="daily"?daily:hourly,p=list[i];
- if(u.plans.includes(type+"-"+i))return;
- if(type==="hourly"&&!u.plans.some(x=>x.startsWith("daily-"))){
-  alert("पहले Daily Plan चुनें");return;
- }
- if(u.balance<p[1]){
-  alert("Wallet में पर्याप्त बैलेंस नहीं है");return;
- }
- u.balance-=p[1];
- u.plans.push(type+"-"+i);
- u.history.push(p[0]+" selected: ₹"+p[1]);
- updateUser(u);render();showPlans(type);
-}
-function add(){
- let amount=Number(prompt("amount डालें"));
- if(!Number.isFinite(amount)||amount<=0||amount>100000)return;
- let u=getCurrent();
- u.balance+=amount;
- u.history.push("balance added: ₹"+amount);
- updateUser(u);render();
-}
-function withdraw upi (){
- let u=getCurrent();
- let amount=Number(prompt("upi withdrawal amount (Minimum ₹300)"));
- if(!Number.isFinite(amount)||amount<300||amount>u.balance){
-  alert("Amount गलत है या Balance कम है");return;
- }
- u.balance-=amount;
- u.history.push("upi withdrawal: ₹"+amount);
- updateUser(u);render();
-}
-function openAdmin(){
- auth.classList.add("hidden");
- dashboard.classList.add("hidden");
- admin.classList.remove("hidden");
- document.getElementById("logout").classList.add("hidden");
- let u=getUsers();
- totalUsers.innerText="Users: "+u.length;
- totalMoney.innerText="Total Wallet: ₹"+u.reduce((s,x)=>s+x.balance,0);
- usersList.innerHTML="<table><tr><th>Name</th><th>Mobile</th><th>Balance</th><th>Plans</th></tr>"+
- u.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.mobile)}</td><td>₹${x.balance}</td><td>${x.plans.length}</td></tr>`).join("")+"</table>";
- requests.innerHTML="इस में वास्तविक भुगतान अनुरोध नहीं बनाए जाते।";
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+  async function goToCamera() {
+    const name = document.getElementById("userName").value.trim();
+    if (!name) {
+      alert("Please enter your name first.");
+      return;
+    }
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      document.getElementById("video").srcObject = stream;
+    } catch (err) {
+      alert("Camera access denied ya device mein camera nahi mila.");
+    }
+  }
+
+  function capturePhoto() {
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    canvas.width = video.videoWidth || 320;
+    canvas.height = video.videoHeight || 240;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    video.classList.add("hidden");
+    canvas.classList.remove("hidden");
+    document.getElementById("captureBtn").classList.add("hidden");
+    document.getElementById("startQuizBtn").classList.remove("hidden");
+
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+  }
+
+  function startQuiz() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+  }
+
+  function submitQuiz() {
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if (!q1 || !q2) {
+      alert("Sabhi sawalon ke jawab chunein.");
+      return;
+    }
+    const score = Number(q1.value) + Number(q2.value);
+    const name = document.getElementById("userName").value.trim();
+
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("step4").classList.remove("hidden");
+    document.getElementById("resultText").innerText =
+      `Participant: ${name} | Score: ${score} / 2`;
+  }
 </script>
+
 </body>
 </html>
